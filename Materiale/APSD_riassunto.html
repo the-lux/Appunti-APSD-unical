@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APSD – Riassunto Capitoli</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --border: #1f2433;
+    --accent: #4a9eff;
+    --accent2: #00e5c8;
+    --text: #d4dae8;
+    --muted: #6b7694;
+    --warn: #ffc84a;
+    --danger: #ff5a5a;
+    --green: #56d98a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  header .badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    background: var(--accent);
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+  }
+
+  header span {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 69px);
+  }
+
+  nav {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 16px 0;
+    position: sticky;
+    top: 69px;
+    height: calc(100vh - 69px);
+    overflow-y: auto;
+  }
+
+  nav::-webkit-scrollbar { width: 4px; }
+  nav::-webkit-scrollbar-track { background: transparent; }
+  nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .nav-section {
+    padding: 6px 16px;
+    font-size: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 12px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 16px;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-left: 2px solid transparent;
+  }
+
+  .nav-item:hover { background: rgba(74, 158, 255, 0.06); }
+  .nav-item.active {
+    background: rgba(74, 158, 255, 0.1);
+    border-left-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .nav-item .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 22px;
+  }
+
+  .nav-item.active .num { color: var(--accent); }
+
+  .nav-item .label {
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+
+  .nav-item .tag {
+    margin-left: auto;
+    font-size: 9px;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 1px 5px;
+    border-radius: 2px;
+    background: var(--border);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .nav-item.lab .tag { background: rgba(0, 229, 200, 0.12); color: var(--accent2); }
+  .nav-item.theory .tag { background: rgba(74, 158, 255, 0.12); color: var(--accent); }
+  .nav-item.perf .tag { background: rgba(255, 200, 74, 0.12); color: var(--warn); }
+
+  main {
+    padding: 0;
+    overflow-y: auto;
+  }
+
+  .chapter {
+    display: none;
+    padding: 40px 48px;
+    max-width: 860px;
+  }
+
+  .chapter.active { display: block; }
+
+  .chapter-header {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .chapter-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .chapter-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .chapter-type {
+    font-size: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .type-teoria { background: rgba(74,158,255,0.15); color: var(--accent); }
+  .type-lab { background: rgba(0,229,200,0.15); color: var(--accent2); }
+  .type-perf { background: rgba(255,200,74,0.15); color: var(--warn); }
+  .type-esempi { background: rgba(86,217,138,0.15); color: var(--green); }
+
+  .chapter-date {
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--muted);
+  }
+
+  .chapter h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  .chapter h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin: 22px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .chapter p {
+    color: var(--text);
+    margin-bottom: 12px;
+    font-size: 14.5px;
+  }
+
+  .key-concepts {
+    background: rgba(74,158,255,0.06);
+    border: 1px solid rgba(74,158,255,0.2);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+
+  .key-concepts .kc-title {
+    font-size: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .key-concepts ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .key-concepts li {
+    background: rgba(74,158,255,0.1);
+    color: var(--accent);
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-family: 'IBM Plex Mono', monospace;
+    border: 1px solid rgba(74,158,255,0.25);
+  }
+
+  .highlight-box {
+    background: rgba(255,200,74,0.06);
+    border-left: 3px solid var(--warn);
+    padding: 12px 16px;
+    margin: 14px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .highlight-box strong {
+    color: var(--warn);
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .highlight-box p {
+    margin: 0;
+    font-size: 13.5px;
+    color: #c8ceda;
+  }
+
+  .formula-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--accent2);
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 14px;
+  }
+
+  .info-card .ic-label {
+    font-size: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .info-card p {
+    font-size: 13px;
+    margin: 0;
+    color: var(--text);
+  }
+
+  .list-clean {
+    list-style: none;
+    margin: 10px 0 14px;
+  }
+
+  .list-clean li {
+    padding: 5px 0 5px 18px;
+    position: relative;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .list-clean li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13px;
+  }
+
+  .comparison-table th {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .comparison-table td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    color: var(--text);
+  }
+
+  .comparison-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .yes { color: var(--green); font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+  .no { color: var(--danger); font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .chapter { padding: 24px 20px; }
+    .info-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">APSD</span>
+  <h1>Algoritmi Paralleli e Sistemi Distribuiti</h1>
+  <span>— 21 Capitoli · Cristian Porco · 2021</span>
+</header>
+
+<div class="layout">
+<nav>
+  <div class="nav-section">Introduzione</div>
+  <div class="nav-item theory active" onclick="show(1)"><span class="num">01</span><span class="label">Introduzione al corso</span><span class="tag">teoria</span></div>
+  <div class="nav-item theory" onclick="show(2)"><span class="num">02</span><span class="label">Sequenziale → Parallelo</span><span class="tag">teoria</span></div>
+  <div class="nav-item theory" onclick="show(3)"><span class="num">03</span><span class="label">Terminologia &amp; Concetti</span><span class="tag">teoria</span></div>
+
+  <div class="nav-section">Architetture</div>
+  <div class="nav-item theory" onclick="show(4)"><span class="num">04</span><span class="label">Modelli &amp; Architetture</span><span class="tag">teoria</span></div>
+  <div class="nav-item" onclick="show(5)"><span class="num">05</span><span class="label">Esempi di Modelli</span><span class="tag">esempi</span></div>
+
+  <div class="nav-section">OpenMP</div>
+  <div class="nav-item lab" onclick="show(6)"><span class="num">06</span><span class="label">OpenMP – Parte 1</span><span class="tag">lab</span></div>
+  <div class="nav-item lab" onclick="show(7)"><span class="num">07</span><span class="label">OpenMP – Parte 2</span><span class="tag">lab</span></div>
+  <div class="nav-item lab" onclick="show(8)"><span class="num">08</span><span class="label">OpenMP – Parte 3</span><span class="tag">lab</span></div>
+
+  <div class="nav-section">Progettazione</div>
+  <div class="nav-item theory" onclick="show(9)"><span class="num">09</span><span class="label">Design Programmi Paralleli</span><span class="tag">teoria</span></div>
+
+  <div class="nav-section">MPI</div>
+  <div class="nav-item lab" onclick="show(10)"><span class="num">10</span><span class="label">MPI – Parte 1</span><span class="tag">lab</span></div>
+  <div class="nav-item lab" onclick="show(11)"><span class="num">11</span><span class="label">MPI – Parte 2</span><span class="tag">lab</span></div>
+  <div class="nav-item lab" onclick="show(12)"><span class="num">12</span><span class="label">MPI – Esercitazione</span><span class="tag">lab</span></div>
+  <div class="nav-item lab" onclick="show(13)"><span class="num">13</span><span class="label">MPI – Parte 3 (Collettive)</span><span class="tag">lab</span></div>
+
+  <div class="nav-section">Performance & Reti</div>
+  <div class="nav-item perf" onclick="show(14)"><span class="num">14</span><span class="label">Performance – Parte 1</span><span class="tag">perf</span></div>
+  <div class="nav-item lab" onclick="show(15)"><span class="num">15</span><span class="label">MPI – Parte 4 (Deadlock)</span><span class="tag">lab</span></div>
+  <div class="nav-item lab" onclick="show(16)"><span class="num">16</span><span class="label">MPI – Parte 5 (Topologie)</span><span class="tag">lab</span></div>
+  <div class="nav-item theory" onclick="show(17)"><span class="num">17</span><span class="label">Reti di Calcolatori</span><span class="tag">teoria</span></div>
+
+  <div class="nav-section">Algoritmi</div>
+  <div class="nav-item theory" onclick="show(18)"><span class="num">18</span><span class="label">Sorting Parallelo</span><span class="tag">teoria</span></div>
+  <div class="nav-item theory" onclick="show(19)"><span class="num">19</span><span class="label">Appendice Sorting</span><span class="tag">teoria</span></div>
+  <div class="nav-item lab" onclick="show(20)"><span class="num">20</span><span class="label">MPI – Parte 6 (Tipi Dati)</span><span class="tag">lab</span></div>
+  <div class="nav-item perf" onclick="show(21)"><span class="num">21</span><span class="label">Performance – Parte 2</span><span class="tag">perf</span></div>
+</nav>
+
+<main>
+
+<!-- CAPITOLO 1 -->
+<section class="chapter active" id="cap1">
+  <div class="chapter-header">
+    <div class="chapter-meta">
+      <span class="chapter-num">Capitolo 01</span>
+      <span class="chapter-type type-teoria">Teoria</span>
+      <span class="chapter-date">04/03/2021</span>
+    </div>
+    <h2>Introduzione al corso</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Calcolo parallelo</li><li>OpenMP</li><li>MPI</li><li>CUDA</li><li>Algoritmi paralleli</li><li>Analisi delle prestazioni</li></ul></div>
+
+  <p>Il corso è tenuto dal professor William Spataro del Dipartimento di Matematica e Informatica dell'UNICAL. Il materiale è disponibile su un canale Teams dedicato.</p>
+
+  <h3>Struttura del corso</h3>
+  <p>Il corso è suddiviso in tre macro-aree principali:</p>
+  <ul class="list-clean">
+    <li><strong>Concetti base del calcolo parallelo:</strong> obiettivi, architetture, tassonomia di Flynn, coerenza della cache.</li>
+    <li><strong>Librerie e linguaggi:</strong> MPI (Message Passing Interface), OpenMP API, eventualmente CUDA per GPGPU.</li>
+    <li><strong>Algoritmi paralleli:</strong> moltiplicazione di matrici, integrazione numerica, ordinamento, automi cellulari, analisi delle prestazioni.</li>
+  </ul>
+
+  <h3>Laboratorio e modalità d'esame</h3>
+  <p>Il laboratorio si concentra sull'implementazione pratica di OpenMP e MPI. L'esame prevede un progetto (parallelizzazione di un modello computazionale, es. automi cellulari o algoritmi di ordinamento) e una prova scritta. Era previsto anche un bonus pasquale per chi consegnava esercizi in OpenMP.</p>
+
+  <div class="highlight-box"><strong>Prerequisiti</strong><p>Conoscenza base di GNU/Linux, compilatori C/C++ (gcc/g++), analisi numerica (integrali, matrici).</p></div>
+</section>
+
+<!-- CAPITOLO 2 -->
+<section class="chapter" id="cap2">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 02</span><span class="chapter-type type-teoria">Teoria</span><span class="chapter-date">04/03/2021</span></div>
+    <h2>Dal calcolo sequenziale al calcolo parallelo</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Calcolo sequenziale</li><li>Calcolo parallelo</li><li>Legge di Amdahl</li><li>Legge di Moore</li><li>Speedup</li><li>Flops/s</li><li>GPGPU / CUDA</li></ul></div>
+
+  <h3>Calcolo sequenziale vs parallelo</h3>
+  <p>Il calcolo sequenziale esegue le istruzioni in serie su un unico processore (modello Von Neumann). Il calcolo parallelo usa più processori che cooperano: ad esempio, sommare 8 numeri richiede 7 operazioni in serie, ma solo log₂(8) = 3 passi con 4 CPU in parallelo.</p>
+
+  <div class="highlight-box"><strong>Problema fondamentale</strong><p>Nel calcolo parallelo molte CPU svolgono poche operazioni, e c'è overhead di comunicazione. L'obiettivo è sfruttare ogni processore al massimo, minimizzando i tempi di attesa.</p></div>
+
+  <h3>Problemi principali del calcolo parallelo</h3>
+  <ul class="list-clean">
+    <li><strong>Partizionamento delle attività:</strong> dividere il lavoro equamente tra i processori.</li>
+    <li><strong>Partizionamento dei dati:</strong> distribuire i dati minimizzando le interazioni tra processori.</li>
+    <li><strong>Comunicazione/arbitrato:</strong> gestire la comunicazione e i conflitti tra processori.</li>
+  </ul>
+
+  <h3>Perché usare il calcolo parallelo?</h3>
+  <p>Oltre alla velocità, per usare risorse non locali: esempi storici come SETI@home (~1 exaflop con 1.000.000 di computer) e Folding@home (4.2 petaflop). I limiti del calcolo seriale includono: velocità di trasmissione, miniaturizzazione, costi.</p>
+
+  <h3>Unità di misura HPC</h3>
+  <p>Il <strong>flops/s</strong> (operazioni floating point al secondo) è l'unità principale. I supercomputer attuali raggiungono ~500 Pflops/s. Scala: Kflops → Mflops → Gflops → Tflops → Pflops → Eflops.</p>
+
+  <h3>Simulazione: il terzo pilastro della scienza</h3>
+  <p>Insieme a teoria ed esperimento, la simulazione computazionale permette di affrontare problemi troppo difficili, costosi, lenti o pericolosi da sperimentare direttamente (es. simulazioni climatiche, farmaci, armi nucleari).</p>
+
+  <h3>Legge di Amdahl</h3>
+  <div class="formula-box">Speedup = 1 / (f + (1-f)/n)   →   per n→∞: Speedup_max = 1/f</div>
+  <p>Dove <strong>f</strong> è la frazione seriale del codice (non parallelizzabile). Se f=5%, lo speedup massimo teorico è 20×, indipendentemente dal numero di processori.</p>
+
+  <h3>Legge di Moore</h3>
+  <p>Gordon Moore osservò empiricamente che la densità dei transistor su un chip raddoppia ogni ~18 mesi. Questa legge empirica ha guidato l'industria per decenni e si applica anche ai flops. La miniaturizzazione ha portato al passaggio dai processori single-core ai multi-core, a causa dei limiti di raffreddamento e del bottleneck di clock.</p>
+
+  <h3>GPGPU e CUDA</h3>
+  <p>Le GPU (Graphics Processing Units) sono processori multi-core ad alte prestazioni. CUDA-C (nVidia) e OpenCL permettono di programmarle per calcolo general-purpose. Le GPU sono ora componenti fondamentali nei sistemi HPC moderni.</p>
+</section>
+
+<!-- CAPITOLO 3 -->
+<section class="chapter" id="cap3">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 03</span><span class="chapter-type type-teoria">Teoria</span><span class="chapter-date">09-11/03/2021</span></div>
+    <h2>Introduzione al Calcolo Parallelo: Terminologia</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Classificazione Flynn</li><li>SIMD / MIMD</li><li>Memoria condivisa</li><li>Memoria distribuita</li><li>Gerarchia della memoria</li><li>Granularità</li><li>Scalabilità</li></ul></div>
+
+  <h3>Limiti fisici del calcolo seriale</h3>
+  <p>Per una macchina da 1 Tflop/s, i dati devono percorrere meno di 0,3 mm dalla memoria alla CPU. Questo implica che ogni byte richiederebbe meno di 3 Ångström quadrati di spazio — praticamente la dimensione di un atomo! Il parallelismo è quindi fisicamente necessario.</p>
+
+  <h3>Gerarchia della memoria</h3>
+  <p>La velocità del clock è migliorata molto più rapidamente dell'accesso alla RAM: nel 1986 il rapporto era 1:1; nel 2002 era 100:1. Questo "memory wall" è una delle motivazioni principali del calcolo parallelo e dell'utilizzo delle cache.</p>
+
+  <h3>Classificazione di Flynn</h3>
+  <div class="info-grid">
+    <div class="info-card"><div class="ic-label">SISD</div><p>Single Instruction, Single Data — il computer classico di Von Neumann.</p></div>
+    <div class="info-card"><div class="ic-label">SIMD</div><p>Single Instruction, Multiple Data — stessa istruzione su dati diversi (GPU, istruzioni vettoriali).</p></div>
+    <div class="info-card"><div class="ic-label">MISD</div><p>Multiple Instruction, Single Data — raro, usato per fault tolerance (pipeline).</p></div>
+    <div class="info-card"><div class="ic-label">MIMD</div><p>Multiple Instruction, Multiple Data — il tipo più comune di sistema parallelo moderno.</p></div>
+  </div>
+
+  <h3>Classificazione strutturale: memoria</h3>
+  <ul class="list-clean">
+    <li><strong>Memoria condivisa (multiprocessori SMP):</strong> tutti i processori accedono alla stessa memoria; comunicazione implicita via variabili condivise.</li>
+    <li><strong>Memoria distribuita (multicomputer/cluster):</strong> ogni nodo ha la propria memoria; comunicazione esplicita via messaggi (MPI).</li>
+    <li><strong>Architetture ibride:</strong> cluster di nodi SMP — il modello più diffuso oggi.</li>
+  </ul>
+
+  <h3>Modelli computazionali e comunicazione</h3>
+  <ul class="list-clean">
+    <li><strong>Message Passing Model (MPI):</strong> ogni processo ha la propria memoria, si scambiano messaggi esplicitamente.</li>
+    <li><strong>Parallel Data Model (OpenMP):</strong> memoria condivisa, dati distribuiti tra i thread.</li>
+  </ul>
+
+  <h3>Terminologia chiave</h3>
+  <ul class="list-clean">
+    <li><strong>Granularità:</strong> rapporto tra calcolo e comunicazione. Grana fine = molta comunicazione; grana grossa = poco overhead di comunicazione.</li>
+    <li><strong>Scalabilità:</strong> capacità di un algoritmo/sistema di mantenere l'efficienza all'aumentare del numero di processori.</li>
+    <li><strong>Benchmark (LINPACK):</strong> misura le prestazioni reali (Rmax, Rpeak) su problemi standard.</li>
+  </ul>
+
+  <h3>Cause di rallentamento nei sistemi paralleli</h3>
+  <ul class="list-clean">
+    <li><strong>Latenza:</strong> attesa per l'accesso alla memoria o ad altri componenti.</li>
+    <li><strong>Overhead:</strong> lavoro extra per gestire la concorrenza.</li>
+    <li><strong>Inutilizzo:</strong> processori inattivi per squilibrio del carico.</li>
+    <li><strong>Contesa:</strong> conflitti su risorse condivise (es. rete).</li>
+  </ul>
+</section>
+
+<!-- CAPITOLO 4 -->
+<section class="chapter" id="cap4">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 04</span><span class="chapter-type type-teoria">Teoria</span><span class="chapter-date">11-16/03/2021</span></div>
+    <h2>Modelli e Architetture Parallele</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Coerenza della cache</li><li>False Sharing</li><li>NUMA / UMA</li><li>Snoopy cache</li><li>MPI paradigma</li><li>Shared Memory Model</li><li>POSIX Threads</li></ul></div>
+
+  <h3>Architettura di Von Neumann</h3>
+  <p>CPU + Memoria + Bus di comunicazione. I sistemi paralleli sono un'evoluzione di questo schema, con più processori che cooperano.</p>
+
+  <h3>SIMD e MIMD in dettaglio</h3>
+  <p><strong>SIMD</strong> include: architetture pipeline, vettoriali e GPU (es. CUDA). Tutte le unità eseguono la stessa istruzione su dati diversi simultaneamente. <strong>MIMD</strong> è il tipo dominante nei cluster e supercomputer moderni; supporta i paradigmi SPMD e MPMD.</p>
+
+  <h3>Memoria condivisa: UMA e NUMA</h3>
+  <p>Nelle macchine <strong>UMA</strong> (Uniform Memory Access) tutti i processori hanno la stessa latenza di accesso alla memoria. Nelle macchine <strong>NUMA</strong> (Non-Uniform Memory Access) la latenza dipende dalla posizione fisica della memoria rispetto al processore. NUMA incoraggia la <em>locality</em> dei dati.</p>
+
+  <h3>Coerenza della cache</h3>
+  <p>Problema critico nei sistemi multi-processore a memoria condivisa: quando più processori hanno copie locali degli stessi dati in cache, e uno li modifica, le altre copie diventano obsolete (incoerenti).</p>
+
+  <div class="highlight-box"><strong>Protocollo: Invalidazione vs Aggiornamento</strong><p><strong>Invalidazione:</strong> quando un processore scrive, invalida le copie degli altri (più comune). <strong>Aggiornamento:</strong> quando un processore scrive, aggiorna le copie degli altri (più traffico di rete).</p></div>
+
+  <div class="highlight-box"><strong>False Sharing</strong><p>Due processori accedono a variabili diverse ma che si trovano sulla stessa cache line. Ogni scrittura invalida l'intera linea di cache dell'altro processore, causando un overhead enorme pur non condividendo dati reali. Si risolve con il <em>padding</em> (allineare le variabili a linee di cache separate).</p></div>
+
+  <h3>Sistemi Snoopy Cache</h3>
+  <p>Ogni cache "spia" il bus condiviso e aggiorna/invalida le proprie copie in base alle transazioni altrui. Funziona bene per pochi processori su bus condiviso.</p>
+
+  <h3>Sincronizzazione</h3>
+  <ul class="list-clean">
+    <li><strong>Barriera:</strong> tutti i processi si bloccano finché l'ultimo non è arrivato al punto di sincronizzazione.</li>
+    <li><strong>Lock/Semaforo:</strong> protegge l'accesso a una risorsa condivisa (sezione critica). Solo un processo alla volta può accedere.</li>
+    <li><strong>Semafori di Dijkstra (P/V):</strong> P blocca l'accesso, V lo rilascia atomicamente.</li>
+  </ul>
+
+  <h3>Modelli di programmazione parallela (software)</h3>
+  <ul class="list-clean">
+    <li><strong>Shared Memory Model (OpenMP):</strong> thread condividono memoria, sincronizzazione tramite sezioni critiche e barriere.</li>
+    <li><strong>Message Passing Model (MPI):</strong> processi con memoria privata, comunicano inviando/ricevendo messaggi.</li>
+    <li><strong>Thread Model (POSIX Pthreads):</strong> parallelismo molto esplicito, maggior controllo ma codice più complesso.</li>
+  </ul>
+</section>
+
+<!-- CAPITOLO 5 -->
+<section class="chapter" id="cap5">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 05</span><span class="chapter-type type-esempi">Esempi</span><span class="chapter-date">16-18/03/2021</span></div>
+    <h2>Modelli: Esempi Pratici</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Embarrassingly parallel</li><li>Master-Slave</li><li>Pool di task</li><li>Automi cellulari</li><li>Game of Life</li><li>Equazione del calore</li><li>Celle fantasma</li></ul></div>
+
+  <h3>Imbarazzantemente parallelo (Embarrassingly Parallel)</h3>
+  <p>Condizione ideale: ogni elemento del calcolo è indipendente dagli altri, nessuna comunicazione necessaria. Esempio tipico: calcolare ogni elemento di una matrice con una funzione indipendente, o generare il frattale di Julia Set (ogni pixel calcolato indipendentemente).</p>
+
+  <h3>Paradigma Master-Slave</h3>
+  <p>Il processo Master inizializza i dati, distribuisce il lavoro agli Slave, e raccoglie i risultati. Gli Slave ricevono la loro porzione, calcolano e restituiscono il risultato al Master. Implementabile con distribuzione statica (blocchi predefiniti) o dinamica (pool di task).</p>
+
+  <h3>Pool di Task (Load Balancing Dinamico)</h3>
+  <p>Il Master gestisce una coda di task. Ogni Slave, quando finisce un'unità di lavoro, richiede la successiva. I processi più veloci eseguono più task, garantendo un bilanciamento automatico del carico in fase di runtime.</p>
+
+  <h3>Calcolo di π con il metodo Monte Carlo</h3>
+  <p>Si inscrive un cerchio in un quadrato, si generano punti casuali, e si usa il rapporto tra i punti dentro il cerchio e il totale per stimare π. È un problema "imbarazzantemente parallelo": ogni thread/processo genera i suoi punti indipendentemente e alla fine si somma il conteggio globale.</p>
+
+  <h3>Automi Cellulari (CA)</h3>
+  <p>Modello computazionale parallelo, discreto nello spazio e nel tempo. Ogni cella evolve in base allo stato delle celle vicine, applicando simultaneamente una funzione di transizione. Inventati da Von Neumann negli anni '50, studiati da Conway (Game of Life) e Wolfram.</p>
+
+  <div class="highlight-box"><strong>Game of Life (John Conway)</strong><p>Regole semplici su una griglia: sopravvivenza (2 o 3 vicini vivi), nascita (esattamente 3), morte (tutti gli altri casi). Comportamenti complessi emergono da regole semplici. È Turing-completo!</p></div>
+
+  <h3>Celle Fantasma (Ghost Cells / Halo)</h3>
+  <p>Quando si parallelizza un CA o l'equazione del calore, ogni processo gestisce una porzione del dominio. Per calcolare i bordi, i processi devono scambiarsi le "celle fantasma" — copie delle righe/colonne di bordo dei vicini. In OpenMP è semplice (memoria condivisa); in MPI richiede comunicazioni esplicite tra processi vicini.</p>
+
+  <h3>Equazione del calore</h3>
+  <p>Equazione differenziale parziale che modella la distribuzione della temperatura su una griglia nel tempo. La soluzione parallela usa lo schema SPMD: ogni processo calcola la propria porzione, aggiornando la temperatura; i valori di confine vengono comunicati ai vicini. Una variante più efficiente sovrappone il calcolo interno con la comunicazione dei bordi (comunicazione non bloccante).</p>
+</section>
+
+<!-- CAPITOLO 6 -->
+<section class="chapter" id="cap6">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 06</span><span class="chapter-type type-lab">Lab</span><span class="chapter-date">23-25/03/2021</span></div>
+    <h2>OpenMP – Parte 1: Fondamenti</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Fork/Join</li><li>#pragma omp</li><li>Variabili private/condivise</li><li>parallel for</li><li>firstprivate / lastprivate</li><li>barrier / nowait</li></ul></div>
+
+  <p>OpenMP è un'API basata su direttive del compilatore per la programmazione parallela su sistemi a memoria condivisa. Supporta C/C++ e Fortran, è portabile (Unix e Windows), e dal 2013 (v4.0) supporta anche GPGPU.</p>
+
+  <h3>Modello Fork/Join</h3>
+  <p>OpenMP usa il modello <strong>fork/join</strong>: il programma parte con un singolo thread master (seriale). Nelle regioni parallele, il master crea (fork) un team di thread. Alla fine della regione parallela, i thread si riuniscono (join) e l'esecuzione ritorna al master.</p>
+
+  <div class="formula-box">#pragma omp parallel [clausole] { /* blocco parallelo */ }</div>
+
+  <h3>Modello di memoria</h3>
+  <p>Tutti i thread condividono la stessa memoria globale. Le variabili possono essere <strong>shared</strong> (accessibili a tutti, default) o <strong>private</strong> (copia locale per ogni thread, non inizializzata). Le variabili di ciclo (loop) sono private per default.</p>
+
+  <h3>Principali direttive e clausole</h3>
+  <ul class="list-clean">
+    <li><strong>parallel for:</strong> parallelizza le iterazioni di un ciclo for distribuendole tra i thread.</li>
+    <li><strong>private(var):</strong> crea una copia locale di var per ogni thread.</li>
+    <li><strong>firstprivate:</strong> come private, ma inizializzato con il valore del thread master.</li>
+    <li><strong>lastprivate:</strong> copia il valore dell'ultima iterazione nella variabile globale.</li>
+    <li><strong>barrier:</strong> sincronizzazione esplicita: tutti i thread attendono.</li>
+    <li><strong>nowait:</strong> rimuove la barriera implicita a fine costrutto di lavoro.</li>
+    <li><strong>if(expr):</strong> esegue in parallelo solo se l'espressione è vera.</li>
+  </ul>
+
+  <h3>Funzioni di libreria principali</h3>
+  <ul class="list-clean">
+    <li><code>omp_get_thread_num()</code> — ID del thread corrente (0 = master)</li>
+    <li><code>omp_get_num_threads()</code> — numero di thread nel team</li>
+    <li><code>omp_set_num_threads(n)</code> — imposta il numero di thread</li>
+    <li><code>omp_get_wtime()</code> — timer ad alta risoluzione</li>
+  </ul>
+
+  <div class="highlight-box"><strong>OpenMP vs MPI</strong><p>OpenMP è adatto per sistemi a memoria condivisa (multiprocessori), supporta la parallelizzazione incrementale con codice aggiuntivo minimo. MPI funziona sia su memoria condivisa che distribuita (multicomputer/cluster), ma richiede più lavoro e offre controllo esplicito della gerarchia di memoria.</p></div>
+</section>
+
+<!-- CAPITOLO 7 -->
+<section class="chapter" id="cap7">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 07</span><span class="chapter-type type-lab">Lab</span><span class="chapter-date">30/03/2021</span></div>
+    <h2>OpenMP – Parte 2: Scheduling e Sincronizzazione</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>schedule static/dynamic/guided</li><li>critical section</li><li>atomic</li><li>reduction</li><li>False Sharing in OpenMP</li><li>padding</li></ul></div>
+
+  <h3>Scheduling delle iterazioni</h3>
+  <p>La clausola <code>schedule</code> controlla come le iterazioni di un ciclo vengono distribuite ai thread:</p>
+  <ul class="list-clean">
+    <li><strong>static [,n]:</strong> blocchi di n iterazioni assegnati in anticipo ai thread in modo ciclico. Basso overhead, ma può causare squilibrio se le iterazioni hanno costo variabile.</li>
+    <li><strong>dynamic [,n]:</strong> ogni thread richiede un blocco di n iterazioni quando è libero. Più overhead, ma bilancia meglio carichi irregolari.</li>
+    <li><strong>guided [,n]:</strong> come dynamic ma con blocchi di dimensione decrescente (riduce l'overhead verso la fine).</li>
+    <li><strong>runtime:</strong> la scelta è determinata dalla variabile d'ambiente OMP_SCHEDULE.</li>
+  </ul>
+
+  <h3>Sezioni critiche</h3>
+  <p>La direttiva <code>critical</code> garantisce che un blocco di codice venga eseguito da un solo thread alla volta. Necessaria per aggiornamenti di variabili condivise (es. accumulo di somme).</p>
+
+  <h3>Atomic</h3>
+  <p>Alternativa più leggera a <code>critical</code> per operazioni semplici su singole variabili (incremento, decremento, aggiunta). Utilizza le istruzioni atomiche hardware quando disponibili.</p>
+
+  <h3>False Sharing e Padding</h3>
+  <p>Problema pratico: più thread aggiornano variabili adiacenti in memoria, causando invalidazioni di cache continue pur non condividendo dati realmente. La soluzione è il <strong>padding</strong>: allineare ogni variabile su una cache line separata (tipicamente 64 byte).</p>
+
+  <div class="highlight-box"><strong>Clausola reduction</strong><p>Permette di parallelizzare operazioni di riduzione (somma, prodotto, max, min) in modo sicuro: ogni thread accumula un risultato parziale, e alla fine tutti i parziali vengono combinati. Evita la necessità di sezioni critiche esplicite. Esempio: <code>reduction(+:sum)</code></p></div>
+
+  <h3>Partizionamento ciclico vs a blocchi</h3>
+  <p>Nel partizionamento <strong>a blocchi</strong> ogni thread prende n/p elementi contigui. Nel partizionamento <strong>ciclico</strong> le iterazioni vengono distribuite in round-robin (thread 0 prende 0,4,8,...; thread 1 prende 1,5,9,...). Il ciclico bilancia meglio carichi irregolari ma ha meno locality di cache.</p>
+</section>
+
+<!-- CAPITOLO 8 -->
+<section class="chapter" id="cap8">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 08</span><span class="chapter-type type-lab">Lab</span><span class="chapter-date">13/04/2021</span></div>
+    <h2>OpenMP – Parte 3: Parallelismo Funzionale e Task</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>sections / section</li><li>single</li><li>task</li><li>taskwait</li><li>Fibonacci parallelo</li></ul></div>
+
+  <h3>Parallelismo funzionale con sections</h3>
+  <p>La direttiva <code>sections</code> permette di eseguire blocchi di codice <em>diversi</em> in parallelo, assegnando ciascuna sezione a un thread diverso. Ideale quando si hanno funzioni indipendenti da eseguire in parallelo.</p>
+
+  <div class="formula-box">#pragma omp parallel sections { #pragma omp section { /* funzione A */ } #pragma omp section { /* funzione B */ } }</div>
+
+  <h3>Pragma single</h3>
+  <p>Garantisce che un blocco di codice venga eseguito da un solo thread (il primo che arriva), con barriera implicita alla fine. Utile per operazioni di I/O o inizializzazione da fare una sola volta.</p>
+
+  <h3>Costrutto task</h3>
+  <p>Il costrutto <code>task</code> è fondamentale per il parallelismo ricorsivo e irregolare. Un thread crea una <em>task</em> (unità di lavoro) che può essere eseguita da qualsiasi thread del team in un momento successivo. Le task vengono inserite in una coda e distribuite ai thread disponibili.</p>
+
+  <ul class="list-clean">
+    <li><strong>taskwait:</strong> il thread corrente aspetta che tutte le task figlie siano completate.</li>
+    <li>Ideale per algoritmi ricorsivi (es. Fibonacci, quicksort ricorsivo).</li>
+    <li>Attenzione: la creazione di task ha un overhead; non creare task troppo piccole.</li>
+  </ul>
+
+  <div class="highlight-box"><strong>Fibonacci parallelo con task</strong><p>Ogni chiamata ricorsiva a fib(n-1) e fib(n-2) può essere incapsulata in una task separata. I thread disponibili eseguono le task in parallelo, sfruttando la struttura ad albero della ricorsione. Tuttavia, per n piccoli l'overhead della gestione delle task supera il beneficio.</p></div>
+</section>
+
+<!-- CAPITOLO 9 -->
+<section class="chapter" id="cap9">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 09</span><span class="chapter-type type-teoria">Teoria</span><span class="chapter-date">17/04/2021</span></div>
+    <h2>Progettazione di Programmi Paralleli</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Decomposizione dei dati</li><li>Decomposizione dei task</li><li>Grafico dipendenze (DAG)</li><li>Granularità</li><li>Percorso critico</li><li>Mappatura</li><li>Load balancing statico/dinamico</li></ul></div>
+
+  <h3>Distribuzione di lavoro e dati</h3>
+  <p>Il primo passo nella progettazione parallela è <strong>scomporre</strong> il problema in sotto-problemi (task) che possano essere eseguiti concorrentemente. Questo richiede di identificare le dipendenze tra i dati.</p>
+
+  <h3>Dipendenze dei dati</h3>
+  <p>Una <strong>dipendenza</strong> esiste quando un'istruzione necessita del risultato di un'altra. Se a[j] dipende da a[j-1], non posso calcolare a[j] in parallelo con a[j-1]. Risoluzioni possibili: riorganizzare l'accesso ai dati, usare versioni "stencil" con buffer doppio.</p>
+
+  <h3>Metodi di decomposizione</h3>
+  <ul class="list-clean">
+    <li><strong>Decomposizione dei dati:</strong> dividere i dati tra i task; ogni task lavora sulla propria porzione (es. moltiplicazione di matrici per sottomatrici).</li>
+    <li><strong>Decomposizione ricorsiva (divide et impera):</strong> ogni livello di ricorsione genera nuovi task (es. QuickSort, calcolo del minimo).</li>
+    <li><strong>Decomposizione esplorativa:</strong> ricerca parallela nello spazio delle soluzioni; quando una task trova la soluzione, le altre vengono terminate (es. 15-puzzle).</li>
+    <li><strong>Decomposizione ibrida:</strong> combinazione dei metodi precedenti.</li>
+  </ul>
+
+  <h3>Grafico delle dipendenze (DAG)</h3>
+  <p>Il grafico delle dipendenze (Directed Acyclic Graph) mostra quali task devono completarsi prima che altre possano iniziare. Il <strong>percorso critico</strong> è il cammino più lungo nel DAG: determina il limite inferiore del tempo parallelo. Il grado medio di concorrenza = lavoro totale / lunghezza del percorso critico.</p>
+
+  <h3>Granularità e performance</h3>
+  <p>Grana fine: molte task piccole, più parallelismo ma più overhead di comunicazione. Grana grossa: poche task grandi, meno overhead ma meno parallelismo. Il <strong>compromesso ottimale</strong> dipende dall'architettura.</p>
+
+  <h3>Mappatura dei task ai processi</h3>
+  <p>La mappatura assegna i task ai processi fisici. Obiettivi contrastanti: massimizzare la concorrenza E minimizzare le comunicazioni tra processi. Una buona mappatura deve: assegnare task indipendenti a processi diversi, gestire il percorso critico, minimizzare le interazioni tra processi con comunicazioni dense.</p>
+
+  <h3>Load Balancing</h3>
+  <ul class="list-clean">
+    <li><strong>Statico:</strong> la distribuzione è fissata prima dell'esecuzione. Adatto per task uniformi e prevedibili. Schemi: a blocchi, ciclico, a blocchi ciclico, casuale.</li>
+    <li><strong>Dinamico:</strong> la distribuzione avviene in fase di runtime. Adatto per task con carico variabile o generati dinamicamente. Può usare schema centralizzato (Master-Slave) o distribuito.</li>
+  </ul>
+
+  <h3>Distribuzioni degli array</h3>
+  <ul class="list-clean">
+    <li><strong>Block:</strong> porzioni contigue di dimensione uniforme assegnate a ogni processo.</li>
+    <li><strong>Cyclic:</strong> elementi distribuiti in round-robin tra i processi.</li>
+    <li><strong>Block-Cyclic:</strong> combinazione dei due, blocchi di dimensione k distribuiti ciclicamente.</li>
+    <li><strong>Random Block:</strong> utile per array sparsi con distribuzione irregolare del carico.</li>
+  </ul>
+</section>
+
+<!-- CAPITOLO 10 -->
+<section class="chapter" id="cap10">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 10</span><span class="chapter-type type-lab">Lab</span><span class="chapter-date">22/04/2021</span></div>
+    <h2>MPI – Parte 1: Fondamenti</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>SPMD</li><li>Rango (rank)</li><li>Comunicatore</li><li>MPI_Init / MPI_Finalize</li><li>MPI_Comm_rank / size</li><li>MPI_Send / MPI_Recv</li></ul></div>
+
+  <h3>Cos'è MPI?</h3>
+  <p>MPI (Message Passing Interface) è lo standard de-facto per la programmazione parallela su sistemi a memoria distribuita. È composto da: un file header, una libreria di routine, e un ambiente di runtime. Disponibile per C, C++ e Fortran.</p>
+
+  <h3>Paradigma Message Passing</h3>
+  <p>Ogni processo ha la propria memoria privata. I processi comunicano scambiandosi messaggi esplicitamente (send/receive). Vantaggi: universalità (funziona su qualsiasi architettura), espressività, performance (il programmatore controlla la locality dei dati).</p>
+
+  <h3>Paradigma SPMD</h3>
+  <p><strong>Single Program, Multiple Data:</strong> tutti i processi eseguono lo stesso programma ma su porzioni diverse dei dati. La differenziazione avviene tramite il <strong>rango</strong> del processo (variabile intera univoca per ogni processo nel comunicatore).</p>
+
+  <h3>Le 6 routine fondamentali di MPI</h3>
+  <ul class="list-clean">
+    <li><code>MPI_Init(&amp;argc, &amp;argv)</code> — inizializza l'ambiente MPI</li>
+    <li><code>MPI_Comm_rank(comm, &amp;rank)</code> — ottiene il rango del processo</li>
+    <li><code>MPI_Comm_size(comm, &amp;size)</code> — ottiene il numero totale di processi</li>
+    <li><code>MPI_Send(&amp;buf, count, type, dest, tag, comm)</code> — invia un messaggio</li>
+    <li><code>MPI_Recv(&amp;buf, count, type, src, tag, comm, &amp;status)</code> — riceve un messaggio</li>
+    <li><code>MPI_Finalize()</code> — finalizza l'ambiente MPI</li>
+  </ul>
+
+  <h3>Comunicatore e Rango</h3>
+  <p>Un <strong>comunicatore</strong> è un insieme di processi che possono comunicare tra loro. <code>MPI_COMM_WORLD</code> è il comunicatore predefinito che include tutti i processi. Il <strong>rango</strong> è l'identificatore univoco del processo all'interno del comunicatore (da 0 a n-1).</p>
+
+  <div class="highlight-box"><strong>Struttura di base di un programma MPI</strong><p>MPI_Init → acquisire rank e size → [codice parallelo basato su rank] → MPI_Finalize. Ogni processo esegue lo stesso codice, ma si comporta diversamente in base al suo rango.</p></div>
+</section>
+
+<!-- CAPITOLO 11 -->
+<section class="chapter" id="cap11">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 11</span><span class="chapter-type type-lab">Lab</span><span class="chapter-date">27/04/2021</span></div>
+    <h2>MPI – Parte 2: Comunicazione Punto a Punto</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Comunicazione bloccante/non bloccante</li><li>Sincrono vs asincrono</li><li>MPI_SSEND / MPI_BSEND</li><li>Message Order Preservation</li><li>Wildcard (MPI_ANY_SOURCE)</li><li>Tag</li></ul></div>
+
+  <h3>Struttura di un messaggio MPI</h3>
+  <p>Un messaggio è composto da: buffer dati, conteggio elementi, tipo di dato MPI (MPI_INT, MPI_FLOAT, ecc.), rango del destinatario/mittente, tag (etichetta per distinguere messaggi), e comunicatore.</p>
+
+  <h3>Modalità di comunicazione</h3>
+  <table class="comparison-table">
+    <tr><th>Modalità</th><th>Funzione</th><th>Caratteristica</th></tr>
+    <tr><td>Standard</td><td>MPI_Send</td><td>Comportamento dipende dall'implementazione (può usare buffer)</td></tr>
+    <tr><td>Sincrona</td><td>MPI_Ssend</td><td>Completa solo quando il receiver ha iniziato la ricezione. Rischio deadlock.</td></tr>
+    <tr><td>Bufferizzata</td><td>MPI_Bsend</td><td>Copia nel buffer MPI e ritorna subito. Bassa latenza, scarsa bandwidth.</td></tr>
+    <tr><td>Ready</td><td>MPI_Rsend</td><td>Da usare solo se si è certi che Recv sia già attivo. Molto rischiosa.</td></tr>
+  </table>
+
+  <h3>Bloccante vs Non Bloccante</h3>
+  <p><strong>Bloccante:</strong> la funzione ritorna solo quando l'operazione è completata (il buffer può essere riusato). <strong>Non bloccante:</strong> la funzione ritorna immediatamente; l'operazione viene completata in background. Richiede MPI_Wait o MPI_Test per verificare il completamento. Vantaggi: permette di sovrapporre calcolo e comunicazione (overlap).</p>
+
+  <h3>Caratteri jolly (Wildcards)</h3>
+  <p><code>MPI_ANY_SOURCE</code> riceve da qualsiasi mittente; <code>MPI_ANY_TAG</code> accetta qualsiasi tag. Utili ma attenzione all'equità: MPI non garantisce fairness (un messaggio potrebbe essere sempre "sorpassato" da altri).</p>
+
+  <div class="highlight-box"><strong>Message Order Preservation</strong><p>MPI garantisce che due messaggi inviati in sequenza dallo stesso mittente allo stesso destinatario vengano ricevuti nello stesso ordine. Questa garanzia non vale con thread multipli che partecipano alla comunicazione.</p></div>
+</section>
+
+<!-- CAPITOLO 12 -->
+<section class="chapter" id="cap12">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 12</span><span class="chapter-type type-lab">Lab</span><span class="chapter-date">04/05/2021</span></div>
+    <h2>MPI – Esercitazione Pratica</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Hello World MPI</li><li>Ping Pong</li><li>Vector Sum</li><li>SPMD pratico</li></ul></div>
+
+  <h3>Esercizi pratici svolti</h3>
+  <p>Il capitolo è interamente dedicato a esempi di codice commentati:</p>
+
+  <ul class="list-clean">
+    <li><strong>Hello World:</strong> ogni processo non-master invia una stringa di saluto al processo 0, che la stampa. Illustra MPI_Send, MPI_Recv e il pattern master-slave base.</li>
+    <li><strong>Ping Pong:</strong> il processo 0 invia un messaggio al processo 1, che risponde. Misura la latenza di comunicazione tra processi. Usa tag diversi per distinguere la direzione.</li>
+    <li><strong>Vector Sum (senza broadcast/reduce):</strong> ogni processo calcola la somma parziale del proprio sotto-array; il master raccoglie e somma i parziali con MPI_Recv esplicito. Versione "manuale" prima di introdurre le operazioni collettive.</li>
+  </ul>
+
+  <div class="highlight-box"><strong>Pattern fondamentale</strong><p>La struttura tipica dei programmi MPI: if (rank == 0) { /* master: distribuisce e raccoglie */ } else { /* worker: calcola e risponde */ }. Questo pattern SPMD è alla base di quasi tutti i programmi MPI.</p></div>
+</section>
+
+<!-- CAPITOLO 13 -->
+<section class="chapter" id="cap13">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 13</span><span class="chapter-type type-lab">Lab</span><span class="chapter-date">06/05/2021</span></div>
+    <h2>MPI – Parte 3: Comunicazioni Collettive</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Broadcast</li><li>Scatter</li><li>Gather / AllGather</li><li>Reduce / AllReduce</li><li>MPI_Barrier</li></ul></div>
+
+  <h3>Comunicazioni collettive</h3>
+  <p>Coinvolgono <em>tutti</em> i processi di un comunicatore. Devono essere chiamate da tutti i processi. Non richiedono tag. Sono bloccanti di default (non bloccanti da MPI 3.0).</p>
+
+  <div class="info-grid">
+    <div class="info-card"><div class="ic-label">MPI_Bcast</div><p><strong>Uno → Tutti:</strong> il processo root invia gli stessi dati a tutti gli altri processi.</p></div>
+    <div class="info-card"><div class="ic-label">MPI_Scatter</div><p><strong>Uno → Tutti (diversi):</strong> il root distribuisce porzioni diverse del proprio buffer a ciascun processo.</p></div>
+    <div class="info-card"><div class="ic-label">MPI_Gather</div><p><strong>Tutti → Uno:</strong> il root raccoglie dati da tutti i processi nel proprio buffer.</p></div>
+    <div class="info-card"><div class="ic-label">MPI_AllGather</div><p><strong>Tutti → Tutti:</strong> come Gather, ma tutti i processi ricevono il risultato completo.</p></div>
+  </div>
+
+  <h3>Operazioni di Riduzione (Reduce)</h3>
+  <p><code>MPI_Reduce</code> raccoglie dati da tutti i processi, applica un'operazione (SUM, MAX, MIN, PROD, ecc.) e salva il risultato nel processo root. <code>MPI_AllReduce</code> fa lo stesso ma tutti i processi ricevono il risultato.</p>
+
+  <div class="formula-box">MPI_Reduce(&send, &recv, count, MPI_INT, MPI_SUM, root, MPI_COMM_WORLD)</div>
+
+  <div class="highlight-box"><strong>Esempio pratico: Vector Sum ottimizzato</strong><p>Con le collettive, il calcolo della somma di un vettore diventa elegante: Bcast per distribuire i dati, ogni processo somma la propria parte, Reduce per raccogliere i risultati parziali. Molto più pulito e spesso più efficiente delle comunicazioni punto-a-punto manuali.</p></div>
+</section>
+
+<!-- CAPITOLO 14 -->
+<section class="chapter" id="cap14">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 14</span><span class="chapter-type type-perf">Performance</span><span class="chapter-date">11/05/2021</span></div>
+    <h2>Performance – Parte 1: Speedup ed Efficienza</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Speedup S = Ts/Tp</li><li>Efficienza E = S/p</li><li>Overhead parallelo To</li><li>Speedup superlineare</li><li>Costo del sistema parallelo</li><li>Scalabilità per emulazione</li></ul></div>
+
+  <h3>Fonti di overhead parallelo</h3>
+  <ul class="list-clean">
+    <li><strong>Calcolo eccessivo:</strong> lavoro extra non presente nella versione seriale (es. algoritmo parallelo meno efficiente).</li>
+    <li><strong>Comunicazione:</strong> inevitabile per problemi non banali.</li>
+    <li><strong>Inattività:</strong> processi/processori idle per squilibrio del carico, sincronizzazione, I/O.</li>
+  </ul>
+
+  <h3>Speedup</h3>
+  <div class="formula-box">S = Ts / Tp   (dove Ts = tempo seriale, Tp = tempo parallelo con p processori)</div>
+  <p>Lo speedup si riferisce sempre al <em>miglior algoritmo sequenziale</em> — confrontarsi con un algoritmo seriale inefficiente gonfia artificialmente lo speedup.</p>
+
+  <div class="highlight-box"><strong>Speedup Superlineare</strong><p>Speedup > p (maggiore del numero di processori). Può accadere per ragioni hardware: i dati di un problema grande non entrano nella cache di un singolo processore, causando molti cache miss. Distribuendo i dati su più processori, ogni porzione entra in cache, migliorando drasticamente le prestazioni. Non viola la Legge di Amdahl, ma viola l'assunzione che l'algoritmo parallelo faccia lo stesso lavoro di quello seriale.</p></div>
+
+  <h3>Efficienza</h3>
+  <div class="formula-box">E = S / p   (frazione del tempo in cui ogni processore è effettivamente usato)</div>
+  <p>E ∈ [0, 1]. Se E=1, speedup lineare perfetto. Se E &lt; 1/p, il calcolo parallelo è controproducente.</p>
+
+  <h3>Costo del sistema parallelo</h3>
+  <div class="formula-box">Costo = p × Tp   (sistema ottimale in costi se Costo = O(Ts))</div>
+
+  <h3>Scaling per Emulazione (Ridimensionamento)</h3>
+  <p>Usare meno processori del massimo può essere vantaggioso. Con p &lt; n processori, si simulano n processi virtuali assegnando n/p processi virtuali a ogni processore fisico. Le comunicazioni tra processi virtuali sullo stesso processore fisico vengono eliminate, riducendo l'overhead. Il costo rimane costante se il sistema era già ottimale.</p>
+</section>
+
+<!-- CAPITOLO 15 -->
+<section class="chapter" id="cap15">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 15</span><span class="chapter-type type-lab">Lab</span><span class="chapter-date">13/05/2021</span></div>
+    <h2>MPI – Parte 4: Comunicazioni Non Bloccanti e Deadlock</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Deadlock</li><li>MPI_Isend / MPI_Irecv</li><li>MPI_Wait / MPI_Test</li><li>Overlap calcolo-comunicazione</li><li>Persistent Communication</li></ul></div>
+
+  <h3>Deadlock in MPI</h3>
+  <p>Il deadlock si verifica quando due o più processi si bloccano aspettando messaggi l'uno dall'altro. Esempio classico: processo 0 fa Send→1 poi Recv da 1; processo 1 fa Send→0 poi Recv da 0. Entrambi sono bloccati in Send aspettando che l'altro esegua Recv. Soluzione: riordinare le operazioni o usare comunicazioni non bloccanti.</p>
+
+  <h3>Comunicazioni non bloccanti</h3>
+  <ul class="list-clean">
+    <li><code>MPI_Isend</code> e <code>MPI_Irecv</code> — iniziano l'operazione e ritornano immediatamente con una <code>MPI_Request</code>.</li>
+    <li><code>MPI_Wait(request, status)</code> — blocca finché l'operazione non è completata.</li>
+    <li><code>MPI_Test(request, flag, status)</code> — controlla se l'operazione è completata senza bloccarsi.</li>
+    <li><code>MPI_Waitall / MPI_Waitany</code> — varianti per gestire più richieste contemporaneamente.</li>
+  </ul>
+
+  <div class="highlight-box"><strong>Overlap Calcolo-Comunicazione</strong><p>Tecnica fondamentale per l'efficienza: avviare la comunicazione dei dati di bordo con Isend/Irecv, poi calcolare gli elementi interni (che non dipendono dalla comunicazione), e infine chiamare MPI_Wait per completare la comunicazione prima di calcolare i bordi. Questo nasconde la latenza di comunicazione dietro il calcolo.</p></div>
+
+  <h3>Persistent Communication</h3>
+  <p>Quando le stesse comunicazioni vengono ripetute molte volte (es. in un loop), si possono "persistere": la struttura del messaggio viene descritta una sola volta con MPI_Send_init/MPI_Recv_init, e poi avviata/completata con MPI_Start/MPI_Wait. Riduce l'overhead di setup per comunicazioni ripetitive.</p>
+</section>
+
+<!-- CAPITOLO 16 -->
+<section class="chapter" id="cap16">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 16</span><span class="chapter-type type-lab">Lab</span><span class="chapter-date">18/05/2021</span></div>
+    <h2>MPI – Parte 5: Comunicatori, Gruppi e Topologie</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>MPI_Comm_create</li><li>MPI_Group_incl / excl</li><li>MPI_Comm_split</li><li>Topologie virtuali cartesiane</li><li>MPI_Cart_create</li><li>MPI_Cart_shift</li></ul></div>
+
+  <h3>Comunicatori e Gruppi</h3>
+  <p>È possibile creare sotto-comunicatori per limitare la comunicazione a sottoinsiemi di processi. Utile per algoritmi che operano su sottogruppi (es. comunicazione per righe/colonne in una matrice). Passi: estrai il gruppo globale → forma un nuovo gruppo (incl/excl) → crea nuovo comunicatore → usa per le comunicazioni nel sottogruppo.</p>
+
+  <h3>MPI_Comm_split</h3>
+  <p>Metodo conveniente per partizionare i processi in gruppi basandosi su un valore <em>color</em>. Tutti i processi con lo stesso color formano un nuovo comunicatore. L'ordine nel nuovo comunicatore è determinato dalla variabile <em>key</em>.</p>
+
+  <h3>Topologie Virtuali</h3>
+  <p>Le topologie virtuali associano un pattern di comunicazione (es. griglia 2D, ipercubo) al comunicatore. Sono "virtuali" perché non corrispondono necessariamente alla topologia fisica della rete, ma MPI cerca di ottimizzare il mapping. Utili per algoritmi che seguono strutture regolari (automi cellulari, stencil computation).</p>
+
+  <h3>Topologia Cartesiana</h3>
+  <p><code>MPI_Cart_create</code> crea una griglia n-dimensionale di processi. Si possono specificare le dimensioni, se è toroidale (i bordi si connettono) e se MPI può riordinare i processi per ottimizzare le comunicazioni.</p>
+
+  <div class="formula-box">MPI_Cart_shift(comm, direzione, passo, &rank_src, &rank_dest)</div>
+  <p>Trova i ranghi dei processi "vicini" nella griglia — fondamentale per le comunicazioni stencil negli automi cellulari (non esegue lo shift, solo trova i ranghi).</p>
+</section>
+
+<!-- CAPITOLO 17 -->
+<section class="chapter" id="cap17">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 17</span><span class="chapter-type type-teoria">Teoria</span><span class="chapter-date">20/05/2021</span></div>
+    <h2>Reti di Calcolatori per Sistemi Paralleli</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Reti statiche/dinamiche</li><li>Ipercubo</li><li>Crossbar</li><li>Rete Omega</li><li>Store-and-Forward</li><li>Cut-through routing</li><li>Costo comunicazione: ts + tw·m</li></ul></div>
+
+  <h3>Metriche di valutazione delle reti</h3>
+  <ul class="list-clean">
+    <li><strong>Diametro:</strong> distanza massima tra due nodi (minore è meglio).</li>
+    <li><strong>Connettività:</strong> numero minimo di link da rimuovere per disconnettere la rete (maggiore è meglio).</li>
+    <li><strong>Larghezza di banda di bisezione:</strong> bandwidth minima tra le due metà della rete (maggiore è meglio).</li>
+    <li><strong>Costo:</strong> numero di link (minore è meglio).</li>
+  </ul>
+
+  <h3>Reti Dinamiche</h3>
+  <ul class="list-clean">
+    <li><strong>Bus:</strong> tutti i processori condividono un bus. Semplice ma collo di bottiglia. Adatto fino a poche decine di nodi.</li>
+    <li><strong>Crossbar (barre trasversali):</strong> griglia p×b di switch. Ottimale per le prestazioni, ma costo O(p²). Non scala bene per p grande.</li>
+    <li><strong>Reti Multistadio (Omega):</strong> compromesso tra bus e crossbar. log p stadi, costo O(p log p). Usa perfect shuffle. Attenzione: non è non-bloccante (possibili conflitti).</li>
+  </ul>
+
+  <h3>Reti Statiche</h3>
+  <ul class="list-clean">
+    <li><strong>Completamente connesse:</strong> ogni nodo connesso a tutti gli altri. Prestazioni ottime, O(p²) link — non scalabile.</li>
+    <li><strong>Stella:</strong> nodo centrale con O(1) distanza, ma collo di bottiglia centrale.</li>
+    <li><strong>Array lineare / Mesh:</strong> ogni nodo ha 2 (1D) o 4 (2D) vicini. Semplice, scalabile.</li>
+    <li><strong>Ipercubo:</strong> generalizzazione d-dimensionale. Ogni nodo ha log p vicini. Distanza massima log p. Proprietà chiave: due nodi differiscono di k bit → sono a distanza k.</li>
+    <li><strong>Albero (Fat-tree):</strong> distanza max 2·log p. I link superiori hanno più bandwidth (fat-tree). Si può disegnare in 2D senza intersezioni.</li>
+  </ul>
+
+  <h3>Modello di costo della comunicazione</h3>
+  <div class="formula-box">t_comm = ts + tw·m   (approssimazione pratica)</div>
+  <p>Dove ts è il tempo di avvio (latenza), tw è il tempo per parola trasmessa (dipende dalla bandwidth), m è la dimensione del messaggio. Implicazioni pratiche: meglio inviare pochi messaggi grandi che tanti piccoli (ts domina per messaggi piccoli); ridurre la dimensione riduce tw·m.</p>
+</section>
+
+<!-- CAPITOLO 18 -->
+<section class="chapter" id="cap18">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 18</span><span class="chapter-type type-teoria">Teoria</span><span class="chapter-date">25/05/2021</span></div>
+    <h2>Sorting Parallelo</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Compare-exchange</li><li>Compare-split</li><li>Bitonic Sort</li><li>Sorting Networks</li><li>Sequenza bitonica</li><li>Bitonic Merge</li></ul></div>
+
+  <h3>Basi dell'ordinamento parallelo</h3>
+  <p>Il limite inferiore seriale è O(n log n). Con n processori, il limite inferiore parallelo è O(log n), ma con costanti molto grandi in pratica. L'assunzione fondamentale: la lista ordinata finale è distribuita con la proprietà che ogni elemento del processo Pᵢ è minore di tutti gli elementi di Pⱼ per i &lt; j.</p>
+
+  <h3>Compare-Exchange e Compare-Split</h3>
+  <p>Operazione base del sorting parallelo. <strong>Compare-exchange</strong> (un elemento per processore): Pᵢ e Pⱼ si scambiano gli elementi, Pᵢ mantiene il minimo e Pⱼ il massimo. <strong>Compare-split</strong> (n/p elementi per processore): ogni processo invia il proprio blocco al vicino, li unisce e mantiene la metà appropriata.</p>
+
+  <h3>Sorting Networks</h3>
+  <p>Reti fisse di comparatori (dispositivi con 2 ingressi e 2 uscite: min e max). La velocità è proporzionale alla profondità della rete. Il <strong>Bitonic Sort</strong> ordina n elementi in tempo Θ(log² n).</p>
+
+  <h3>Sequenza Bitonica</h3>
+  <p>Una sequenza che prima aumenta e poi diminuisce (o viceversa), o qualsiasi rotazione ciclica di essa. Es: {1,2,4,7,6,0} è bitonica. Proprietà chiave: una sequenza bitonica di n elementi può essere ordinata in log n passi.</p>
+
+  <h3>Bitonic Merge e Bitonic Sort</h3>
+  <p>Il cuore del Bitonic Sort è la rete di fusione bitonica (BM[n]): dividi la sequenza in due metà, calcola min e max elemento-per-elemento tra le due metà, ottieni due sotto-sequenze bitoniche più piccole, ricorsione. La rete completa ha log n colonne, ognuna con n/2 comparatori. Per ordinare una sequenza non ordinata: costruire prima una singola sequenza bitonica alternando ordinamenti crescenti e decrescenti su sotto-sequenze, poi applicare bitonic merge globale.</p>
+</section>
+
+<!-- CAPITOLO 19 -->
+<section class="chapter" id="cap19">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 19</span><span class="chapter-type type-teoria">Teoria</span><span class="chapter-date">25/05/2021</span></div>
+    <h2>Appendice Sorting: Bitonic generale, Bubble Sort parallelo</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Bitonic Sort generale (GBS)</li><li>Sorting parallelo generale (fase sort + fase merge)</li><li>Bubble Sort parallelo</li><li>Trasposizione pari-dispari</li></ul></div>
+
+  <h3>Bitonic Sort Generale (GBS)</h3>
+  <p>Algoritmo in due fasi per trasformare un vettore qualsiasi in uno ordinato:</p>
+  <ul class="list-clean">
+    <li><strong>Fase 1:</strong> costruire una sequenza bitonica. Dividere il vettore in coppie, ordinare alternando crescente e decrescente per ottenere una sequenza bitonica di dimensione crescente.</li>
+    <li><strong>Fase 2:</strong> applicare il bitonic merge alla sequenza bitonica ottenuta. Dopo log n passi, si ottiene la lista globalmente ordinata.</li>
+  </ul>
+
+  <h3>Sorting parallelo generale</h3>
+  <p>Strategia in 2 fasi applicabile a partire da qualsiasi algoritmo sequenziale:</p>
+  <ul class="list-clean">
+    <li><strong>Fase 1 (sorting locale):</strong> ogni processore ordina il proprio sotto-vettore con un algoritmo standard (es. quicksort).</li>
+    <li><strong>Fase 2 (merging):</strong> i sotto-vettori vengono combinati usando GBS per ottenere un vettore globale ordinato.</li>
+  </ul>
+
+  <h3>Bubble Sort e Trasposizione Pari-Dispari</h3>
+  <p>Il Bubble Sort è difficile da parallelizzare direttamente (O(n²), dipendenze sequenziali). La variante <strong>Odd-Even Transposition Sort</strong> rivela il parallelismo implicito: nei passi dispari si confrontano coppie (a₁,a₂), (a₃,a₄),...; nei passi pari si confrontano (a₂,a₃), (a₄,a₅),.... Dopo n fasi, la sequenza è ordinata. Complessità seriale O(n²), ma ogni fase è parallelizzabile con Θ(n) comparatori.</p>
+</section>
+
+<!-- CAPITOLO 20 -->
+<section class="chapter" id="cap20">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 20</span><span class="chapter-type type-lab">Lab</span><span class="chapter-date">27/05/2021</span></div>
+    <h2>MPI – Parte 6: Tipi di Dati Derivati</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>MPI_Type_contiguous</li><li>MPI_Type_vector</li><li>MPI_Type_indexed</li><li>MPI_Type_struct</li><li>MPI_Pack / MPI_Unpack</li><li>Typemap</li></ul></div>
+
+  <h3>Perché i tipi derivati?</h3>
+  <p>I tipi MPI primitivi trasmettono solo dati contigui dello stesso tipo. Nella pratica si deve spesso inviare: dati di tipo misto, dati non contigui (es. la colonna di una matrice in C), o strutture composite. Soluzioni naive (più chiamate MPI, MPI_Pack) sono lente. I <strong>tipi di dati derivati</strong> descrivono strutture complesse in modo efficiente.</p>
+
+  <h3>Tipi derivati disponibili</h3>
+  <ul class="list-clean">
+    <li><strong>MPI_Type_contiguous(count, tipo, &amp;nuovo):</strong> elementi contigui dello stesso tipo. Es: inviare una riga di una matrice.</li>
+    <li><strong>MPI_Type_vector(count, blocklen, stride, tipo, &amp;nuovo):</strong> blocchi regolarmente spaziati. Es: inviare la colonna di una matrice (stride = numero di colonne).</li>
+    <li><strong>MPI_Type_indexed(count, lens[], displs[], tipo, &amp;nuovo):</strong> elementi con spaziatura arbitraria. Per array sparsi.</li>
+    <li><strong>MPI_Type_struct(count, lens[], displs[], tipi[], &amp;nuovo):</strong> il più generale. Permette tipi misti (es. strutture C). Richiede descrizione completa di ogni elemento.</li>
+  </ul>
+
+  <div class="highlight-box"><strong>Workflow per i tipi derivati</strong><p>1. Costruire il tipo con MPI_Type_* → 2. Fare il commit con MPI_Type_commit → 3. Usare il tipo nelle comunicazioni → 4. (Opzionale) Liberare con MPI_Type_free. Il commit va fatto una sola volta per tipo.</p></div>
+
+  <h3>MPI_Pack / MPI_Unpack</h3>
+  <p>Alternativa ai tipi derivati: il programmatore comprime manualmente i dati in un buffer contiguo prima di inviarlo, e li decomprime alla ricezione. Più flessibile ma con overhead più alto per il raggruppamento. Evita il buffering interno di MPI. Da usare come "ultima risorsa".</p>
+</section>
+
+<!-- CAPITOLO 21 -->
+<section class="chapter" id="cap21">
+  <div class="chapter-header">
+    <div class="chapter-meta"><span class="chapter-num">Capitolo 21</span><span class="chapter-type type-perf">Performance</span><span class="chapter-date">01/06/2021</span></div>
+    <h2>Performance – Parte 2: Scalabilità e Isoefficienza</h2>
+  </div>
+
+  <div class="key-concepts"><div class="kc-title">✦ Concetti Chiave</div><ul><li>Legge di Amdahl (rivisitata)</li><li>Scalabilità</li><li>Sistemi paralleli scalabili</li><li>Isoefficienza W = K·T₀(W,p)</li><li>Funzione di isoefficienza</li></ul></div>
+
+  <h3>La Legge di Amdahl rivisitata</h3>
+  <p>Per decenni ha "limitato" lo speedup a 20-50×. Nel 1988, i Sandia National Labs ottennero speedup di 1000× su 1024 processori senza violare la legge. Come? Aumentando la dimensione del problema insieme al numero di processori: la frazione seriale f diminuisce all'aumentare di n (per problemi scalabili)!</p>
+
+  <h3>Scalabilità</h3>
+  <p>Un sistema parallelo è <strong>scalabile</strong> se l'efficienza può essere mantenuta costante aumentando sia la dimensione del problema che il numero di processori. I sistemi scalabili permettono uno speedup proporzionale al numero di processori, a patto di crescere anche la dimensione del problema.</p>
+
+  <div class="highlight-box"><strong>Esempio</strong><p>Per la somma di n numeri su p processori, l'efficienza è: E = 1 / (1 + 2p·log(p)/n). Per mantenere E costante con p processori, si deve avere n = C·p·log(p). Quindi raddoppiare p non richiede di raddoppiare n, ma di aumentarlo di un fattore maggiore.</p></div>
+
+  <h3>Dimensione del problema W</h3>
+  <p>Non si usa la dimensione dell'input (es. n), ma il <strong>numero asintotico di operazioni del miglior algoritmo seriale</strong> (praticamente = Ts). Questo è consistente tra problemi diversi (es. somma di matrici O(n²) vs prodotto O(n³)).</p>
+
+  <h3>Isoefficienza</h3>
+  <p>La funzione di isoefficienza risponde a: "di quanto deve crescere la dimensione del problema W per mantenere l'efficienza costante quando aumento il numero di processori p?"</p>
+
+  <div class="formula-box">W = K · T₀(W, p)   dove K = E / (1-E)</div>
+
+  <p>La funzione di isoefficienza si ottiene risolvendo questa equazione per W in funzione di p. Determina la "scalabilità" del sistema: più piccola è la funzione, più facilmente il sistema scala.</p>
+
+  <h3>Esempio con la regola del trapezio</h3>
+  <p>Con overhead T₀ = k₂·p·log₂(p) e tempo seriale Ts ≈ k₁·n, la condizione di efficienza costante porta a: n deve crescere come p·log₂(p). Se si passa da p=4 a p=8 processori con n=512, per mantenere la stessa efficienza serve n=1536 (non 1024 come si potrebbe pensare ingenuamente).</p>
+
+  <h3>Conclusioni sul design di sistemi paralleli</h3>
+  <ul class="list-clean">
+    <li>Scalabilità e ottimizzazione dei costi sono strettamente correlate: un sistema scalabile può essere ottimale in costi se p e W sono scelti opportunamente.</li>
+    <li>Per qualsiasi sistema, aumentando p con W fisso, l'efficienza diminuisce sempre.</li>
+    <li>Per sistemi scalabili, aumentando W con p fisso, l'efficienza aumenta.</li>
+    <li>La funzione di isoefficienza quantifica il "tasso di scalabilità": più è piccola, più facilmente il sistema mantiene alta efficienza.</li>
+  </ul>
+</section>
+
+</main>
+</div>
+
+<script>
+function show(n) {
+  document.querySelectorAll('.chapter').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  const ch = document.getElementById('cap' + n);
+  if (ch) ch.classList.add('active');
+  const items = document.querySelectorAll('.nav-item');
+  if (items[n-1]) items[n-1].classList.add('active');
+  document.querySelector('main').scrollTop = 0;
+}
+</script>
+</body>
+</html>
