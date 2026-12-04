@@ -6,8 +6,8 @@ Anno: 2025/26
 
 ## Contenuti esterni
 
-- **APSD.pdf**: appunti del corso. Fonte: https://www.cristianporco.it/appunti
-- **Tracce d'esame**: tracce d'esame pubblicate sul team del docente, archiviate e organizzate in cartelle per anno e appello.
+- **APSD.pdf**: appunti del collega Cristian Porco: https://www.cristianporco.it/appunti
+- **Tracce d'esame**: tracce d'esame pubblicate sul teams del corso, archiviate e organizzate in cartelle per anno e appello.
 
 ## Licenza e utilizzo
 
